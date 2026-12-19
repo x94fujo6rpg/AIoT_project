@@ -31,7 +31,22 @@ def main():
 
     stations = {path.stem: path for path in sorted((ROOT / "data").glob("*.csv"))}
 
-    st.html('<div style="display:none;">force DOM render...?</div>')
+    # streamlit header workaround
+    st.html(
+        """
+        <style>
+            header[data-testid="stHeader"] {
+                pointer-events: none;
+                background: transparent;
+            }
+            /* 只讓右側的工具按鈕本身可以點擊 */
+            header[data-testid="stHeader"] [data-testid="stToolbarActions"],
+            header[data-testid="stHeader"] [data-testid="stMainMenu"] {
+                pointer-events: auto;
+            }
+        </style>
+        """
+    )
 
     dashboard = st.components.v2.component(
         "sensor_dashboard",
