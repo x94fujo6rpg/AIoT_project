@@ -1,0 +1,10 @@
+[project]
+name = "aiot-web"
+version = "0.1.0"
+description = "Streamlit dashboard for hourly environmental sensor readings"
+readme = "README.md"
+authors = [
+    { name = "x94fujo6rpg", email = "x94fujo6rpg@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = ["streamlit==1.68.0"]

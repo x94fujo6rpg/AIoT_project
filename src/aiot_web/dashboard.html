@@ -1,0 +1,55 @@
+<div class="dashboard" lang="zh-Hant">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>環境感測器數據</span>
+      </div>
+      <div class="site-picker">
+        <label for="site">廠區</label>
+        <div class="select-wrap">
+          <select id="site"><option value="">請選擇廠區</option></select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-content">
+        <h1 id="welcome-title">歡迎使用</h1>
+        <p>請選擇廠區，查看每小時的環境感測數據。</p>
+      </div>
+    </section>
+
+    <p class="error" role="alert" hidden></p>
+
+    <section class="date-panel" aria-labelledby="calendar-title" hidden>
+      <h1 id="calendar-title">開始日期</h1>
+      <div class="month-nav">
+        <button class="nav-button prev" type="button" aria-label="上個月"><i aria-hidden="true"></i></button>
+        <span class="month-label" aria-live="polite"></span>
+        <button class="nav-button next" type="button" aria-label="下個月"><i aria-hidden="true"></i></button>
+      </div>
+      <div class="weekdays" aria-hidden="true">
+        <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+      </div>
+      <div class="calendar" role="group" aria-label="選擇開始日期"></div>
+      <div class="legend">
+        <span><i class="complete"></i>完整</span>
+        <span><i class="partial"></i>部分缺漏</span>
+        <span><i class="empty"></i>無資料</span>
+      </div>
+    </section>
+
+    <section class="readings" aria-labelledby="range-title" hidden>
+      <div class="periods" role="group" aria-label="圖表期間">
+        <button type="button" data-period="month" aria-pressed="false">月</button>
+        <button type="button" data-period="week" aria-pressed="false">周</button>
+        <button type="button" data-period="day" aria-pressed="true">日</button>
+      </div>
+      <h2 id="range-title" aria-live="polite"></h2>
+      <div class="chart-grid"></div>
+    </section>
+  </main>
+</div>
