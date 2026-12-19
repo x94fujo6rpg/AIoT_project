@@ -30,6 +30,8 @@ def main():
     )
 
     stations = {path.stem: path for path in sorted((ROOT / "data").glob("*.csv"))}
+    st.write("找到的資料夾路徑：", ROOT / "data")
+    st.write("找到的檔案列表：", list(stations.keys()))
     dashboard = st.components.v2.component(
         "sensor_dashboard",
         html=(ASSETS / "dashboard.html").read_text(encoding="utf-8"),
