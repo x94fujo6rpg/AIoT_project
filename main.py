@@ -35,7 +35,7 @@ def main():
     st.html(
         """
         <style>
-            header[data-testid="stHeader"] {
+            header[data-testid="stHeader"], div[data-testid="stToolbar"] {
                 pointer-events: none;
                 background: transparent;
             }
