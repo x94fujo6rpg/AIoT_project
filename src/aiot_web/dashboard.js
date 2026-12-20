@@ -248,6 +248,7 @@ export default function ({ parentElement, data, setStateValue }) {
   const sitePicker = parentElement.querySelector("#site");
   const welcome = parentElement.querySelector(".welcome");
   const error = parentElement.querySelector(".error");
+  const calendarTitle = parentElement.querySelector("#calendar-title");
   const panel = parentElement.querySelector(".date-panel");
   const readings = parentElement.querySelector(".readings");
   const grid = readings.querySelector(".chart-grid");
@@ -262,7 +263,7 @@ export default function ({ parentElement, data, setStateValue }) {
   welcome.hidden = Boolean(data.site || data.error);
   error.hidden = !data.error;
   error.textContent = data.error ?? "";
-  panel.hidden = readings.hidden = !data.start;
+  calendarTitle.hidden = panel.hidden = readings.hidden = !data.start;
   if (!data.start) {
     delete panel.dataset.site;
     grid.replaceChildren();

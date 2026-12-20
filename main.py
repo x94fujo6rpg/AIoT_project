@@ -8,7 +8,7 @@ from src.aiot_web.sensors import read_station, series_payload
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "src" / "aiot_web"
-TITLE = "環境感測器數據"
+TITLE = "AIoT 雲端整合系統"
 PERIODS = ("month", "week", "day")
 INITIAL_FILTERS = {"site": "", "start": "", "period": "day"}
 
@@ -18,17 +18,27 @@ def load_station(path: Path, modified_ns: int):
     return read_station(path)
 
 
-def main():
-    st.set_page_config(page_title=TITLE, page_icon="🌿", layout="wide")
+def show_home():
     st.html(
-        "<style>"
-        "[data-testid='stMain'] { background: #f4f7f4; }"
-        "[data-testid='stMainBlockContainer'] { max-width: none; padding: 0; }"
-        "[data-testid='stHeader'] { background: transparent; pointer-events: none; }"
-        "[data-testid='stToolbar'] { pointer-events: auto; }"
-        "</style>"
+        '<section class="app-message app-home" lang="zh-Hant">'
+        f'<h1>歡迎使用 {TITLE}</h1>'
+        '</section>'
     )
 
+
+def show_more():
+    st.html(
+        '<section class="app-message app-more" lang="zh-Hant">'
+        '<h1>更多功能開發中...</h1>'
+        '</section>'
+    )
+
+
+def save_dashboard_filters():
+    st.session_state["dashboard_filters"] = st.session_state["dashboard"].filters
+
+
+def show_station_records():
     stations = {path.stem: path for path in sorted((ROOT / "data").glob("*.csv"))}
 
     # streamlit header workaround
@@ -55,8 +65,7 @@ def main():
         js=(ASSETS / "dashboard.js").read_text(encoding="utf-8"),
     )
 
-    component_state = st.session_state.get("dashboard")
-    requested = getattr(component_state, "filters", None) or INITIAL_FILTERS
+    requested = st.session_state.get("dashboard_filters", INITIAL_FILTERS)
     site = requested.get("site")
     period = requested.get("period")
     payload = {"sites": list(stations), "site": site if site in stations else ""}
@@ -83,9 +92,27 @@ def main():
     dashboard(
         key="dashboard",
         data=payload,
-        default={"filters": INITIAL_FILTERS},
-        on_filters_change=lambda: None,
+        default={"filters": requested},
+        on_filters_change=save_dashboard_filters,
     )
+
+
+def main():
+    st.set_page_config(page_title=TITLE, page_icon="🌿", layout="wide")
+    page = st.navigation(
+        [
+            st.Page(show_home, title="首頁", icon=":material/home:", default=True),
+            st.Page(
+                show_station_records,
+                title="單站點紀錄檢視",
+                icon=":material/monitoring:",
+                url_path="station-records",
+            ),
+            st.Page(show_more, title="...更多", icon=":material/more_horiz:", url_path="more"),
+        ]
+    )
+    st.html(ASSETS / "shell.css")
+    page.run()
 
 
 if __name__ == "__main__":

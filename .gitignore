@@ -1,0 +1,15 @@
+# Python-generated files
+__pycache__/
+src/aiot_web/__pycache__
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+感測器型號/
+*.md
+*.bat

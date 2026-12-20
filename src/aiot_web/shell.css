@@ -1,0 +1,60 @@
+[data-testid="stMain"] { background: #f4f7f4; }
+[data-testid="stMainBlockContainer"] { max-width: none; padding: 0; }
+
+[data-testid="stHeader"], [data-testid="stToolbar"] {
+  background: transparent;
+  pointer-events: none;
+}
+
+[data-testid="stToolbarActions"],
+[data-testid="stMainMenu"],
+[data-testid="stExpandSidebarButton"] { pointer-events: auto; }
+
+[data-testid="stSidebarContent"] {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-testid="stSidebarHeader"] { flex-shrink: 0; }
+[data-testid="stSidebarUserContent"] { padding-block: 0; }
+
+[data-testid="stSidebarNav"], [data-testid="stSidebarNavItems"] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+[data-testid="stSidebarNav"] { padding-bottom: 16px; }
+[data-testid="stSidebarNavItems"] > li:last-child {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.app-message {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 56px clamp(16px, 4vw, 48px);
+  text-align: center;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+.app-message h1 { margin: 0; padding: 0; }
+
+.app-home h1 {
+  display: grid;
+  place-items: center;
+  width: min(100%, 1120px);
+  min-height: clamp(300px, 58dvh, 550px);
+  padding: clamp(16px, 4vw, 48px);
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 70% 100%, #247761, transparent 65%), #124637;
+  color: #fff;
+  font-size: clamp(1.75rem, 4.1vw, 3.5rem);
+  line-height: 1.35;
+}
+
+.app-more h1 {
+  color: #172e27;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}

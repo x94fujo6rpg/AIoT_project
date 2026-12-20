@@ -117,17 +117,27 @@ button:focus-visible, select:focus-visible, canvas:focus-visible {
 .welcome p { margin: 18px 0 0; color: #d1e9dd; font-size: clamp(14px, 2.5vw, 18px); line-height: 1.7; }
 .error { padding: 16px 20px; border-radius: 12px; background: var(--partial); color: #842d29; }
 
+#calendar-title {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
 .date-panel {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   width: min(100%, 410px);
   margin: auto;
-  padding: 20px 24px 16px;
+  padding: 16px 24px;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: #fff;
   box-shadow: 0 8px 24px #234c3d08;
 }
 
-.date-panel h1 { margin: 0 0 12px; text-align: center; font-size: 18px; font-weight: 750; }
 .month-nav { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px; }
 .month-label { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .nav-button {
